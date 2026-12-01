@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+</head>
+<body>
+    <header>
+        <h1>Student Task Manager</h1>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f9;
+                margin: 0;
+                padding: 20px;
+            }
+            header {
+                background-color: #304b78;
+                color: white;
+                text-align: center;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+            }
+            header h1 {
+                margin-bottom: 5px;
+            }
+            section {
+                background-color: white;
+                padding: 25px;
+                margin-bottom: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+            h2 {
+                color: #304b78;
+                margin-top: 0;
+            }
+            label {
+                display: block;
+                margin-top: 15px;
+                margin-bottom: 5px;
+                font-weight: bold;
+            }
+            input, textarea, select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+            textarea {
+                resize: vertical;
+            }
+            button {
+                padding: 10px 15px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                color: white;
+                background-color: #304b78;
+                margin-top: 15px;
+            }
+            .complete {
+                background-color: #27ae60;
+            }
+            .edit {
+                background-color: #f39c12;
+            }
+            .delete {
+                background-color: #e74c3c;
+            }
+            button:hover {
+                opacity: 0.85;
+            }
+            .task {
+                border: 1px solid #ddd;
+                border-left: 5px solid #304b78;
+                padding: 15px;
+                margin-top: 15px;
+                border-radius: 5px;
+            }
+            .task h3 {
+                margin-top: 0;
+            }
+            .task p {
+                margin: 8px 0;
+            }
+            .high {
+                border-left-color: #e74c3c;
+            }
+            .medium {
+                border-left-color: #f39c12;
+            }
+            .low {
+                border-left-color: #27ae60;
+            }
+        </style>
+        <p>Organize your assignments, projects, and deadlines</p>
+    </header>
+    <section>
+        <h2>Add New Task</h2>
+        <form id="TaskForm">
+            <label for="taskName">Task Name:</label>
+            <input type="text" id="taskName" name="taskName"
+                placeholder="Enter task name" required>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description"
+                placeholder="Enter task description"></textarea>
+
+            <label for="course">Course:</label>
+            <input type="text" id="course" name="course"
+                placeholder="Example: IT 301">
+
+            <label for="dueDate">Due Date:</label>
+            <input type="date" id="dueDate" name="dueDate" required>
+
+            <label for="priority">Priority:</label>
+            <select id="priority" name="priority">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+
+            <label for="status">Status:</label>
+            <select id="status" name="status">
+                <option value="incomplete">Incomplete</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <button type="submit">Add Task</button>
+        </form>
+    </section>
+    <section>
+        <h2>My Tasks</h2>
+
+        <label for="filterStatus">Filter Tasks:</label>
+        <select id="filterStatus" name="filterStatus">
+            <option value="all">All Tasks</option>
+            <option value="incomplete">Incomplete</option>
+            <option value="completed">Completed</option>
+        </select>
+
+        <div id="taskList">
+            <div class="task high">
+                <h3>Complete Web Development Project</h3>
+                <p><strong>Course:</strong> IT 301</p>
+                <p><strong>Description:</strong> Finish HTML and CSS layout.</p>
+                <p><strong>Due Date:</strong> Nov 25, 2026</p>
+                <p><strong>Priority:</strong> High</p>
+                <p><strong>Status:</strong> Incomplete</p>
+
+                <button type="button" class="complete">Mark Complete</button>
+                <button type="button" class="edit">Edit</button>
+                <button type="button" class="delete">Delete</button>
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

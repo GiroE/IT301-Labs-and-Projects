@@ -49,7 +49,7 @@
                 const docRef = await db.collection('students').add({
                     name: nameInput.value,
                     grade: gradeInput.value,
-                    pass: Number(gradeInput.value) > 50 ? 'pass' : 'fail'
+                    pass: gradeInput.value > 50 ? 'pass' : 'fail'
                 });
 
                 alert('Your data saved successfully');
@@ -73,8 +73,8 @@
                 snapshot.forEach(doc => {
 
                     console.log(`Name: ${doc.data().name}
-Grade: ${doc.data().grade}
-Pass: ${doc.data().pass}`);
+        Grade: ${doc.data().grade}
+        Pass: ${doc.data().pass}`);
 
                 });
 
