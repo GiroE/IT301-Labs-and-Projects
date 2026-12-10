@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Student Task Manager</h1>
+        <p>Organize your assignments, projects, and deadlines</p>
+        <button id="logout">Log Out</button>
+    </header>
+
+    <p id="message" role="status"></p>
+
+    <main id="dashboard" hidden>
+
+        <!-- Add New Task Section -->
+        <section>
+            <h2 id="formTitle">Add New Task</h2>
+
+            <form id="TaskForm" novalidate>
+                <label for="taskName">Task Name:</label>
+                <input id="taskName"
+                    placeholder="Enter task name"
+                    required maxlength="150">
+
+                <label for="description">Description:</label>
+                <textarea id="description"
+                    placeholder="Enter task description"
+                    maxlength="2000"></textarea>
+
+                <label for="course">Course:</label>
+                <input id="course"
+                    placeholder="Example: IT 301"
+                    maxlength="100">
+
+                <label for="dueDate">Due Date:</label>
+                <input id="dueDate" type="date" required>
+
+                <label for="priority">Priority:</label>
+                <select id="priority">
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <label for="status">Status:</label>
+                <select id="status">
+                    <option value="incomplete">Incomplete</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <button id="saveTask" type="submit">Add Task</button>
+                <button id="cancelEdit" type="button" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+
+            <p id="formMessage" role="status"></p>
+        </section>
+
+        <!-- My Tasks Section -->
+        <section>
+            <h2>My Tasks</h2>
+
+            <p>
+                Total Tasks: <span id="total">0</span> |
+                Incomplete: <span id="pending">0</span> |
+                Completed: <span id="completed">0</span>
+            </p>
+
+            <label for="search">Search Tasks:</label>
+            <input id="search" type="search"
+                placeholder="Search by name, course, or description">
+
+            <label for="filterStatus">Filter Tasks:</label>
+            <select id="filterStatus">
+                <option value="all">All Tasks</option>
+                <option value="incomplete">Incomplete</option>
+                <option value="completed">Completed</option>
+                <option value="high">High Priority</option>
+            </select>
+
+            <div id="taskList" aria-live="polite"></div>
+        </section>
+
+    </main>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
