@@ -12,9 +12,6 @@ const firebaseConfig = {
     appId: "1:892056409405:web:de40a79bd011a3e475e154"
 };
 
-// Authorized user ID
-export const OWNER_UID = 'j6Ag6sp0YHYtzw805tHSJ9RyOOp2';
-
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 

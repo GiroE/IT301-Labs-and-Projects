@@ -1,4 +1,4 @@
-import { auth, db, OWNER_UID } from './firebase.js';
+import { auth, db } from './firebase.js';
 
 import {
     onAuthStateChanged,
@@ -38,7 +38,7 @@ onAuthStateChanged(auth, user => {
         unsubscribe();
     }
 
-    if (!user || user.uid !== OWNER_UID) {
+    if (!user) {
         $('dashboard').hidden = true;
         location.replace('index.html');
         return;
@@ -335,17 +335,3 @@ function updateSummary() {
     $('completed').textContent = completed;
     $('pending').textContent = tasks.length - completed;
 }
-
-    // Update task statistics
-    $('total').textContent = tasks.length;
-    $('completed').textContent = completed;
-    $('pending').textContent = tasks.length - completed;
-
-    $('highCount').textContent = tasks.filter(
-        task => task.priority === 'high' &&
-                task.status === 'incomplete'
-    ).length;
-
-    // Update completion progress
-    $('progress').value = percent;
-    $('progressText').textContent = `Completion: ${percent}%`;
